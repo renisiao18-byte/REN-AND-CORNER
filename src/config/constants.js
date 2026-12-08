@@ -48,8 +48,8 @@ export const ANIMS = {
 };
 
 export const PLAYER = {
-  FRAME_W: 18,        // 16 + контур
-  FRAME_H: 27,        // 24 + 2 сверху (запас на подпрыгивание) + 1 снизу (контур)
+  FRAME_W: 24,        // ячейка кадра из src/assets/ren.png
+  FRAME_H: 36,        // Рен ~32 px высотой, ноги в предпоследней строке
   SPEED: 70,          // px/сек
   ACCEL: 520,         // px/сек² разгон
   FRICTION: 640,      // px/сек² торможение
