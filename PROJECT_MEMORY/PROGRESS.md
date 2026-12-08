@@ -17,6 +17,12 @@ Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay lo
 - Systems: `TimeSystem`, `EconomySystem`. Modules talk via events (`src/config/events.js`).
 - Tested in headless Chromium: no errors, movement, collisions, HUD and E work.
 
+## Conflicts between code and GAME_DESIGN.md (found on analysis; the concept wins)
+1. Tile and map size: code uses tile 16 px, canvas 480x272, interior 30x17 tiles. Concept: tile 32x32, first map 20x14 tiles (640x448). The interior art and layout must be rebuilt at 32 px.
+2. Shop size and contents: current interior is bigger and fuller (8 vegetable racks, 6 grocery racks, 3 wall shelves) than a "small starting shop". Needs trimming to fit 20x14 with a small storage room and expansion room.
+3. Outside world: the village must be visible through windows and the door (not explorable). Not implemented.
+4. Required systems vs code: Player, Economy, UI exist. Missing: World (map as data), Shop, Shelves, Products, Customers, Progression, SaveSystem. Time system exists (extra).
+
 ## Known limits
 - Resolution 480x272, `Scale.FIT`, `pixelArt` rendering; fractional scale can give uneven pixels.
 - HUD uses a system font (Courier New), no pixel font yet.

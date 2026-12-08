@@ -10,7 +10,8 @@ The owner gives ideas in plain words and shares this link. Read `AGENTS.md`, the
 Controls: WASD/arrows to move, E or Space to interact, F2 shows colliders.
 
 ## Project memory
-- [Project overview and design](PROJECT_MEMORY/PROJECT.md)
+- [Full game concept](PROJECT_MEMORY/GAME_DESIGN.md)
+- [Confirmed decisions](PROJECT_MEMORY/PROJECT.md)
 - [Current progress](PROJECT_MEMORY/PROGRESS.md)
 - [Next tasks](PROJECT_MEMORY/TASKS.md)
 - [Owner ideas](PROJECT_MEMORY/IDEAS.md)

@@ -6,10 +6,15 @@ Project: **REN & CORNER**, a 2D pixel-art top-down shop simulator (Phaser 3.90 +
 The owner is not a programmer. They give ideas in plain words and send you this repo link. You read the project memory, turn ideas into tasks, write the code, test it, update the docs and hand the result back. Choose sensible defaults yourself and write the assumption in `PROGRESS.md`. Ask ONE focused question only when the answer changes the game concept. Explain results in simple language: what changed, how to test.
 
 ## Read first (in this order)
-1. `PROJECT_MEMORY/PROJECT.md` — confirmed concept and design decisions (source of truth).
+1. `PROJECT_MEMORY/GAME_DESIGN.md` (full concept from the owner) and `PROJECT_MEMORY/PROJECT.md` (confirmed decisions). If they disagree with other docs or code, tell the owner.
 2. `PROJECT_MEMORY/PROGRESS.md` — what really works now.
 3. `PROJECT_MEMORY/TASKS.md` and `PROJECT_MEMORY/IDEAS.md` — what to do.
 4. `docs/ARCHITECTURE.md`, `docs/STYLE.md`, `docs/DECISIONS.md` — technical rules (read before touching code).
+
+## How to talk to the owner (they are a beginner)
+- Simple Russian, no heavy terms. Give exact file paths and say where to type each command (VS Code terminal; on Windows PowerShell use `npm.cmd`).
+- Do not delete working features without need. No placeholders instead of real mechanics without explaining.
+- After changes, check the project works and say what you could not check.
 
 ## Design rules
 - One growing shop, not an empire or chain. No town exploration. Do not silently change confirmed decisions.
