@@ -1,27 +1,30 @@
 # Development Progress
 
 ## Current stage
-Initial prototype / project setup.
+Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay loop (goods, customers, checkout) is NOT implemented yet.
 
-## Confirmed environment
-- Node.js installed.
-- VS Code project created with Vite (vanilla JavaScript).
-- Phaser 3.90 installed.
-- Development server is started with `npm.cmd run dev` in PowerShell.
-- In PowerShell, use `npm.cmd` rather than `npm` if script execution policy blocks npm.ps1.
+## Environment
+- Node.js, VS Code, Vite (vanilla JavaScript), Phaser 3.90.
+- Start: `npm install`, then `npm run dev`. In Windows PowerShell use `npm.cmd` if `npm` is blocked.
+- Check before finishing a task: `npm run build` (not yet verified by an AI on this machine's setup: run it locally).
 
-## Prototype work already tried
-- Opened the default Vite page.
-- Created a simple Phaser test scene with a basic shop layout.
-- Basic player movement with WASD was tested.
-- The early scene used placeholder shapes for floor, walls, shelves, checkout and player.
+## What works now (implemented)
+- Pixel-art shop interior drawn by code (`src/art/`): wooden floor, walls with beam, 3 jar shelves, window with light rays, fridge, bakery cabinet, menu board, 8 vegetable racks (left), 6 grocery racks (right), counter with register, table with checkered cloth, plants, rug, doorway, vignette. Every sprite has a 1px dark outline.
+- Ren: 4 directions x 4 walk frames, shadow. Appearance follows `PROJECT.md` (black hair, brown eyes, burgundy jacket, black hoodie, dark pants, light shoes).
+- Movement: WASD/arrows, smooth accel/decel, diagonal normalized, slides along walls and furniture, Y-sorting.
+- Interaction: zones "Касса" and "Дверь" with `[E]` hint; E/Space shows a toast. F2 shows colliders.
+- HUD: hearts, coins (1,250), "Mon. 1 / 09:20" with running time and weekday.
+- Systems: `TimeSystem`, `EconomySystem`. Modules talk via events (`src/config/events.js`).
+- Tested in headless Chromium: no errors, movement, collisions, HUD and E work.
 
-## Not yet confirmed as implemented
-The full economy, inventory, customer AI, staff, progression, upgrades, save system and finished pixel-art assets are planned, not complete.
+## Known limits
+- Resolution 480x272, `Scale.FIT`, `pixelArt` rendering; fractional scale can give uneven pixels.
+- HUD uses a system font (Courier New), no pixel font yet.
+- Palette and layout were matched by eye to a reference screenshot.
+- No items, inventory, customers, checkout, save yet.
+
+## Technical docs
+`docs/ARCHITECTURE.md` (structure, events), `docs/STYLE.md` (palette, sprites), `docs/DECISIONS.md` (decisions).
 
 ## Update rule
-After each meaningful coding session, update this file with:
-- what now works;
-- which files changed;
-- how to run and test it;
-- known bugs or unfinished parts.
+After each meaningful session update this file: what now works, which files changed, how to test, known bugs.
