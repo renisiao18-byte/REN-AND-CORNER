@@ -45,21 +45,4 @@ export const PAL = {
   terracotta: '#c4593a',
   terracottaDark: '#a8452c',
   terracottaHi: '#dd7a58',
-
-  // Рен (по PROJECT_MEMORY/PROJECT.md: чёрные волосы, карие глаза, бордовая куртка, чёрная толстовка, тёмные штаны, светлая обувь)
-  skin: '#f2c29b',
-  skinShade: '#d9a07a',
-  blush: '#e8a58a',
-  hair: '#17171c',
-  hairDark: '#0c0c10',
-  hairHi: '#34343f',
-  shirt: '#7d2236',
-  shirtShade: '#5e1829',
-  apron: '#24242c',
-  apronHi: '#3a3a46',
-  pants: '#2a2c38',
-  pantsDark: '#1c1e28',
-  boots: '#e4dfd2',
-  bootsDark: '#b9b3a3',
-  eye: '#5a3319',
 };
