@@ -2,11 +2,17 @@ import Phaser from 'phaser';
 import { createRoomTextures } from '../art/roomArt.js';
 import { createRenTexture } from '../art/renArt.js';
 import { createUiTextures } from '../art/uiArt.js';
+import { TEXTURES } from '../config/constants.js';
+import renSheetUrl from '../assets/ren.png';
 
-// Пока все ассеты рисуются кодом. Позже их можно заменить PNG с теми же ключами.
+// Интерьер и UI рисуются кодом, Рен загружается из PNG (src/assets/ren.png). Остальное можно заменить PNG с теми же ключами.
 export default class BootScene extends Phaser.Scene {
   constructor() {
     super('BootScene');
+  }
+
+  preload() {
+    this.load.image(TEXTURES.REN, renSheetUrl);
   }
 
   create() {

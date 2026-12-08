@@ -10,7 +10,7 @@ Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay lo
 
 ## What works now (implemented)
 - Pixel-art shop interior drawn by code (`src/art/`): wooden floor, walls with beam, 3 jar shelves, window with light rays, fridge, bakery cabinet, menu board, 8 vegetable racks (left), 6 grocery racks (right), counter with register, table with checkered cloth, plants, rug, doorway, vignette. Every sprite has a 1px dark outline.
-- Ren: 4 directions x 4 walk frames, shadow. Appearance follows `PROJECT.md` (black hair, brown eyes, burgundy jacket, black hoodie, dark pants, light shoes).
+- Ren: sprite from the owner's artwork (`art-source/ren_sheet_source.png`, built into `src/assets/ren.png`): 4 directions, idle + 4 walk frames, ~32 px tall, shadow. Matches `PROJECT.md` appearance. Not yet visually checked inside the running game (no Phaser available in the session that built it): run `npm run dev` and look.
 - Movement: WASD/arrows, smooth accel/decel, diagonal normalized, slides along walls and furniture, Y-sorting.
 - Interaction: zones "Касса" and "Дверь" with `[E]` hint; E/Space shows a toast. F2 shows colliders.
 - HUD: hearts, coins (1,250), "Mon. 1 / 09:20" with running time and weekday.

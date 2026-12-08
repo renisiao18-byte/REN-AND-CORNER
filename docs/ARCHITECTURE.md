@@ -13,7 +13,7 @@ src/
   art/                     ← процедурная графика (рисуется кодом, ассетов-файлов пока нет)
     canvasUtil.js          ← createPixelTexture, автоконтур, drawMap, rng
     roomArt.js             ← фон комнаты, мебель, товары, растения, ковёр
-    renArt.js              ← спрайт-лист Рена 4×4 + анимации walk-*
+    renArt.js              ← кадры и анимации Рена из PNG src/assets/ren.png
     uiArt.js               ← сердца, монета, солнце, панели HUD
   scenes/
     BootScene.js           ← создаёт все текстуры → запускает ShopScene
@@ -55,7 +55,7 @@ src/
 | `TOAST` | `{ text }` | кто угодно | UIScene |
 
 ## Контракты
-- `Player`: `new Player(scene, x, y)`, `update(dtSeconds)`, `getFacing()`; ключи кадров `down-0..up-3`, анимации `ren-walk-<dir>`.
+- `Player`: `new Player(scene, x, y)`, `update(dtSeconds)`, `getFacing()`; ключи кадров `<dir>-0` (стойка) и `<dir>-1..4` (шаги), dir = down|left|right|up, анимации `ren-walk-<dir>`.
 - Системы получают `game` и общаются через `game.events`; UIScene получает их в `init(data)`.
 - Взаимодействие: зона из `INTERACTABLES` + клавиша E/Space → `INTERACT` + `TOAST`.
 
