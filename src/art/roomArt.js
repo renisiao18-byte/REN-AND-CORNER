@@ -1,8 +1,8 @@
 import { GAME_HEIGHT as H, GAME_WIDTH as W, TEXTURES } from '../config/constants.js';
 import { createPixelTexture } from './canvasUtil.js';
 import {
-  drawBag, drawBakery, drawBasket, drawCounter, drawCrates, drawFridge, drawGoodsStand, drawIsland,
-  drawJarShelf, drawPlant, drawProduceStand, drawRegister, drawRug, drawWindow,
+  drawBag, drawBakery, drawBasket, drawCounter, drawCrates, drawDoormat, drawFridge, drawGoodsStand, drawIsland,
+  drawJarShelf, drawPlant, drawProduceStand, drawRegister, drawWindow,
 } from './props.js';
 import { drawRoomBackground } from './roomBackground.js';
 
@@ -49,5 +49,5 @@ export function createRoomTextures(scene) {
   make('obj-crates-b', 32, 40, (c) => drawCrates(c, 8));
   make('obj-plant-a', 24, 44, (c) => drawPlant(c, 'a'));
   make('obj-plant-b', 24, 44, (c) => drawPlant(c, 'b'));
-  make('obj-rug', 128, 64, drawRug, { outline: null });
+  make('obj-doormat', 64, 32, drawDoormat, { outline: null });
 }
