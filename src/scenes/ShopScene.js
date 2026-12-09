@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
-import { DEPTH, OUTLINE_PAD, PLAYER, TEXTURES } from '../config/constants.js';
+import { DEPTH, TEXTURES } from '../config/constants.js';
 import { EVENTS } from '../config/events.js';
 import { PAL } from '../config/palette.js';
-import { COLLIDERS, INTERACTABLES, PROPS } from '../data/shopLayout.js';
+import { spawnPoint } from '../data/shopMap.js';
 import Player from '../entities/Player.js';
 import EconomySystem from '../systems/EconomySystem.js';
 import TimeSystem from '../systems/TimeSystem.js';
+import World from '../systems/World.js';
 
 export default class ShopScene extends Phaser.Scene {
   constructor() {
@@ -15,11 +16,11 @@ export default class ShopScene extends Phaser.Scene {
   create() {
     this.cameras.main.setBackgroundColor(PAL.void);
 
-    this.buildRoom();
-    this.buildColliders();
+    this.world = new World(this);
 
-    this.player = new Player(this, PLAYER.SPAWN_X, PLAYER.SPAWN_Y);
-    this.physics.add.collider(this.player, this.walls);
+    const spawn = spawnPoint();
+    this.player = new Player(this, spawn.x, spawn.y);
+    this.physics.add.collider(this.player, this.world.walls);
 
     this.add.image(0, 0, TEXTURES.VIGNETTE).setOrigin(0, 0).setDepth(DEPTH.OVERLAY);
 
@@ -32,11 +33,11 @@ export default class ShopScene extends Phaser.Scene {
     this.prompt = this.add
       .text(0, 0, '', {
         fontFamily: '"Courier New", monospace',
-        fontSize: '8px',
+        fontSize: '10px',
         fontStyle: 'bold',
         color: PAL.cream,
         backgroundColor: PAL.outline,
-        padding: { x: 3, y: 2 },
+        padding: { x: 4, y: 3 },
       })
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.PROMPT)
@@ -49,25 +50,6 @@ export default class ShopScene extends Phaser.Scene {
     this.scene.launch('UIScene', { economy: this.economy, timeSystem: this.timeSystem });
   }
 
-  buildRoom() {
-    this.add.image(0, 0, TEXTURES.ROOM_BG).setOrigin(0, 0).setDepth(DEPTH.BG);
-    for (const p of PROPS) {
-      this.add
-        .image(p.x - OUTLINE_PAD, p.y + OUTLINE_PAD, p.key)
-        .setOrigin(0, 1)
-        .setDepth(p.depth ?? p.y);
-    }
-  }
-
-  buildColliders() {
-    this.walls = this.physics.add.staticGroup();
-    for (const c of COLLIDERS) {
-      const zone = this.add.zone(c.x + c.w / 2, c.y + c.h / 2, c.w, c.h);
-      this.physics.add.existing(zone, true);
-      this.walls.add(zone);
-    }
-  }
-
   update(time, delta) {
     this.player.update(delta / 1000);
     this.timeSystem.update(delta);
@@ -76,11 +58,11 @@ export default class ShopScene extends Phaser.Scene {
 
   updateInteraction() {
     const { x, y } = this.player;
-    const hit = INTERACTABLES.find((i) => x >= i.x && x <= i.x + i.w && y >= i.y && y <= i.y + i.h) ?? null;
+    const hit = this.world.interactions.find((i) => x >= i.x && x <= i.x + i.w && y >= i.y && y <= i.y + i.h) ?? null;
     this.activeInteract = hit;
 
     if (hit) {
-      this.prompt.setText(`[E] ${hit.label}`).setPosition(Math.round(x), Math.round(y - 32)).setVisible(true);
+      this.prompt.setText(`[E] ${hit.label}`).setPosition(Math.round(x), Math.round(y - 58)).setVisible(true);
       const pressed =
         Phaser.Input.Keyboard.JustDown(this.interactKeys.e) || Phaser.Input.Keyboard.JustDown(this.interactKeys.space);
       if (pressed) {

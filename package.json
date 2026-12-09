@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "context": "node scripts/build-context.js"
+    "context": "node scripts/build-context.js",
+    "check:map": "node scripts/check-map.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.0"
