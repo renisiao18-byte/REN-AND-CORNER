@@ -29,6 +29,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this._target = new Phaser.Math.Vector2();
     this._vel = new Phaser.Math.Vector2();
     this._diff = new Phaser.Math.Vector2();
+    this._lastX = x;
+    this._lastY = y;
   }
 
   /** Вызывать из Scene.update. dt — секунды. */
@@ -36,8 +38,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     const k = this.keys;
     const ix = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
     const iy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    // Реальная скорость по смещению с прошлого кадра: у стены она ~0, и Рен не «шагает на месте»
+    const moved = dt > 0 ? Math.hypot(this.x - this._lastX, this.y - this._lastY) / dt : 0;
+    this._lastX = this.x;
+    this._lastY = this.y;
     this._move(ix, iy, dt);
-    this._animate(ix, iy);
+    this._animate(ix, iy, moved);
     this.setDepth(this.y);
     this.shadow.setPosition(this.x, this.y - 1).setDepth(this.y - 0.5);
   }
@@ -57,7 +63,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.body.setVelocity(vel.x, vel.y);
   }
 
-  _animate(ix, iy) {
+  _animate(ix, iy, moved) {
     // Направление взгляда: приоритет у оси, по которой только что начали идти
     if (ix !== 0 || iy !== 0) {
       if (ix !== 0 && iy === 0) this.facing = ix > 0 ? 'right' : 'left';
@@ -66,7 +72,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       else this.facing = iy > 0 ? 'down' : 'up';
     }
 
-    const speed = this.body.velocity.length();
+    const speed = moved;
     if (speed > PLAYER.STOP_THRESHOLD) {
       this.anims.timeScale = Phaser.Math.Clamp(speed / PLAYER.SPEED, 0.6, 1);
       this.anims.play(ANIMS.walk(this.facing), true);

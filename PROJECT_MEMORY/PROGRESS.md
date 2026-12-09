@@ -12,7 +12,7 @@ Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay lo
 - Grid 32 px, first map 20x14 tiles (640x448) described as DATA in `src/data/shopMap.js`; `systems/World.js` builds the shop from it (floor, walls, objects, colliders, interaction zones).
 - Shop (drawn by code, `src/art/props.js`, `roomBackground.js`): wooden floor, back wall with beam, 2 windows showing a village view, 2 wall jar shelves, 2 fridges, bakery cabinet, 3 produce stands (left), 2 island shelves (center), 2 grocery stands (right), counter with register/basket/bag next to the exit, small storage room with crates (doorway), plants, rug, front door opening.
 - Ren: owner's sprite sheet (`art-source/ren_sheet_source.png` -> `src/assets/ren.png`, ~48 px tall, 4 directions, idle + 4 walk frames), shadow, WASD/arrows with smooth accel, slides along walls, Y-sorting.
-- Interaction zones (E / Space): register, door, storage. F2 shows colliders.
+- Interaction zones (E / Space): register, storage; the exit prompt appears only when Ren is right against the door (8 px strip). Small doormat (2x1 tiles) at the entrance. Walk animation follows real movement, so Ren no longer steps in place against walls (needs owner's check in the real game). F2 shows colliders.
 - HUD: hearts, coins, "Mon. 1 / 09:20" with running time and weekday. Systems: `TimeSystem`, `EconomySystem`, `World`.
 - Tools: `npm run check:map` (map sanity + reachability); `node tools/preview/shot.mjs out.png "colliders&zones"` renders the room in headless Chromium without Phaser.
 

@@ -64,10 +64,10 @@ export const OBJECTS = [
   { id: 'crates-2', key: 'obj-crates-b', col: 18, row: 3, w: 1, h: 1, solid: true },
   { id: 'crates-3', key: 'obj-crates-a', col: 18, row: 4, w: 1, h: 1, solid: true },
 
-  // Растения и ковёр
+  // Растения и коврик у входа
   { id: 'plant-1', key: 'obj-plant-a', col: 1, row: 12, w: 1, h: 1, solid: true, dx: 4 },
   { id: 'plant-2', key: 'obj-plant-b', col: 15, row: 12, w: 1, h: 1, solid: true, dx: 4 },
-  { id: 'rug', key: 'obj-rug', col: 8, row: 11, w: 4, h: 2, solid: false, depth: 'floor' },
+  { id: 'doormat', key: 'obj-doormat', col: 9, row: 12, w: 2, h: 1, solid: false, depth: 'floor' },
 ];
 
 // Настенные украшения (рисуются на стене, не мешают ходить): x/y — левый верх картинки в тайлах
@@ -77,10 +77,11 @@ export const WALL_DECOR = [
   { id: 'board', key: 'obj-board', col: 9.5, row: 0.75, skip: true },
 ];
 
-// ───────────── Зоны действий (E / Space): где должны стоять ноги Рена ─────────────
+// ───────────── Зоны действий (E / Space): ноги Рена, числа в тайлах могут быть дробными ─────────────
 export const INTERACTIONS = [
   { id: 'register', label: 'Касса', col: 12, row: 10, w: 3, h: 1, message: 'Касса: покупателей пока нет' },
-  { id: 'door', label: 'Выход', col: 9, row: 12, w: 2, h: 1, message: 'Дверь на улицу' },
+  // Только впритык к двери: узкая полоса (8 px) у самой нижней стены
+  { id: 'door', label: 'Выход', col: 9, row: 12.75, w: 2, h: 0.25, message: 'Дверь на улицу' },
   { id: 'storage', label: 'Склад', col: 16, row: 7, w: 3, h: 1, message: 'Склад: пока пусто' },
 ];
 

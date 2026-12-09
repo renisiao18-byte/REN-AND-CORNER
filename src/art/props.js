@@ -368,18 +368,13 @@ export function drawPlant(ctx, variant) {
   r(5, 33, 2, 9, PAL.terracottaHi);
 }
 
-/* ─────────── Ковёр (128x64, плоский) ─────────── */
-export function drawRug(ctx) {
+/* ─────────── Коврик у входа (64x32, плоский) ─────────── */
+export function drawDoormat(ctx) {
   const r = rectPainter(ctx);
-  r(0, 0, 128, 64, '#8a3a34');
-  r(3, 3, 122, 58, '#c4574a');
-  r(6, 6, 116, 52, '#8a3a34');
-  r(9, 9, 110, 46, '#f1e3be');
-  for (let x = 12; x < 116; x += 12) {
-    r(x, 14, 6, 6, '#c4574a');
-    r(x, 44, 6, 6, '#c4574a');
-  }
-  r(12, 28, 104, 8, '#8a3a34');
-  for (let x = 16; x < 112; x += 10) r(x, 30, 4, 4, '#f1e3be');
-  for (let y = 0; y < 64; y += 4) { r(0, y, 1, 2, '#f1e3be'); r(127, y, 1, 2, '#f1e3be'); }
+  r(6, 4, 52, 24, '#5e422c');
+  r(8, 6, 48, 20, '#8a3a34');
+  r(10, 8, 44, 16, '#c4574a');
+  r(12, 10, 40, 12, '#8a3a34');
+  for (let x = 14; x < 50; x += 8) r(x, 14, 4, 4, '#f1e3be');
+  for (let x = 6; x < 58; x += 4) { r(x, 3, 2, 1, '#f1e3be'); r(x, 28, 2, 1, '#f1e3be'); }
 }
