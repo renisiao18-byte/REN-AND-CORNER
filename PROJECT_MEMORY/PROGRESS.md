@@ -35,3 +35,12 @@ Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay lo
 
 ## Update rule
 After each meaningful session update this file: what now works, which files changed, how to test, known bugs.
+
+## Update 2026-12-10: спрайты из листов ИИ
+- Владелец прислал 15 листов. Нарезано 125 PNG в `src/assets/art/sprites/` (`tools/build_from_sheets.py`, список в `docs/ART_SPRITES.md`).
+- В игре заменены: полки, холодильники, овощные прилавки, острова, прилавок с кассой, ящики, растения, коврик, часы, картины. Проверено: `npm run check:map` и `npm run build` проходят, скриншот игры в headless-браузере без ошибок консоли.
+- Мельница не нужна. Покупателей 01–04 нет. HUD/UI, меню, эффекты, улица пока не подключены.
+
+## Update 2026-12-10 (2): HUD, меню, эффекты
+- HUD на PNG (`spr-ui-*`), новая `MenuScene` (старт игры теперь с меню), эффекты `spr-fx-*` как анимации. `npm run build` проходит, меню и игра открываются в headless-браузере без ошибок.
+- Не подключено: улица в окнах, иконки и портреты, эмоции, покупатели (нет C1), ходьба Рена нового размера.

@@ -50,31 +50,37 @@ export default class UIScene extends Phaser.Scene {
 
   buildHearts() {
     for (let i = 0; i < PLAYER.MAX_HEARTS; i++) {
-      this.hearts.push(this.add.image(8 + i * 12, 6, TEXTURES.UI_HEART).setOrigin(0, 0).setDepth(DEPTH.UI));
+      this.hearts.push(this.add.image(6 + i * 18, 6, 'spr-ui-heart').setOrigin(0, 0).setDepth(DEPTH.UI));
     }
   }
 
   setHearts(n) {
-    this.hearts.forEach((h, i) => h.setTexture(i < n ? TEXTURES.UI_HEART : TEXTURES.UI_HEART_EMPTY));
+    this.hearts.forEach((h, i) => h.setTexture(i < n ? 'spr-ui-heart' : 'spr-ui-heart-empty'));
   }
 
+  // Панели из PNG (spr-ui-*): картинка пустая справа, текст пишет код
   buildMoney() {
-    const x = GAME_WIDTH - 50 - 8 - 56;
-    this.add.image(x, 5, TEXTURES.UI_PANEL_DARK).setOrigin(0, 0).setDepth(DEPTH.UI);
-    this.add.image(x + 5, 8, TEXTURES.UI_COIN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
-    this.moneyText = this.text(x + 19, 9, '', PAL.cream);
+    const clockW = this.textures.get('spr-ui-clock-panel').getSourceImage().width;
+    const w = this.textures.get('spr-ui-coin-panel').getSourceImage().width;
+    const x = GAME_WIDTH - 6 - clockW - 4 - w;
+    this.add.image(x, 5, 'spr-ui-coin-panel').setOrigin(0, 0).setDepth(DEPTH.UI);
+    this.moneyText = this.text(x + 26, 12, '', PAL.text);
+    this.coinPop = this.add.sprite(x + 12, 17, 'spr-fx-coin-pop').setDepth(DEPTH.UI + 2).setAlpha(0);
+    this.lastMoney = null;
   }
 
   setMoney(amount) {
     this.moneyText.setText(amount.toLocaleString('en-US'));
+    if (this.lastMoney !== null && amount > this.lastMoney) this.coinPop.setAlpha(1).play('spr-fx-coin-pop').once('animationcomplete', () => this.coinPop.setAlpha(0));
+    this.lastMoney = amount;
   }
 
   buildClock() {
-    const x = GAME_WIDTH - 46 - 4;
-    this.add.image(x, 5, TEXTURES.UI_PANEL_CREAM).setOrigin(0, 0).setDepth(DEPTH.UI);
-    this.dayText = this.text(x + 4, 9, '', PAL.text);
-    this.add.image(x + 4, 18, TEXTURES.UI_SUN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
-    this.clockText = this.text(x + 17, 18, '', PAL.text);
+    const w = this.textures.get('spr-ui-clock-panel').getSourceImage().width;
+    const x = GAME_WIDTH - 6 - w;
+    this.add.image(x, 5, 'spr-ui-clock-panel').setOrigin(0, 0).setDepth(DEPTH.UI);
+    this.dayText = this.text(x + 26, 8, '', PAL.text);
+    this.clockText = this.text(x + 26, 18, '', PAL.text);
   }
 
   setTime(t) {

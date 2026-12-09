@@ -133,10 +133,13 @@ export default class World {
       let depth = baseY;
       if (o.depth === 'floor') depth = DEPTH.FLOOR_DECOR;
       else if (o.depth === 'counter-top') depth = (o.row + o.h) * TILE + 0.5; // поверх прилавка
-      this.scene.add
-        .image(o.col * TILE + (o.dx ?? 0) - pad, baseY + pad, o.key)
-        .setOrigin(0, 1)
-        .setDepth(depth);
+      // Спрайты spr-* (из листов ИИ) центрируем по месту объекта на полу
+      let x = o.col * TILE + (o.dx ?? 0) - pad;
+      if (o.key.startsWith('spr-')) {
+        const w = this.scene.textures.get(o.key).getSourceImage().width;
+        x = o.col * TILE + (o.w * TILE - w) / 2 + (o.dx ?? 0);
+      }
+      this.scene.add.image(x, baseY + pad, o.key).setOrigin(0, 1).setDepth(depth);
     }
   }
 

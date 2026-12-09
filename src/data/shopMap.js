@@ -34,40 +34,37 @@ export const WALLS = [
 // zone — где Рен может нажать E (в тайлах). depth не указан → сортировка по нижнему краю.
 export const OBJECTS = [
   // Задняя стена, слева направо
-  { id: 'shelf-1', key: 'obj-jar-shelf-a', col: 1, row: 3, w: 2, h: 1, solid: true },
-  { id: 'shelf-2', key: 'obj-jar-shelf-b', col: 5, row: 3, w: 2, h: 1, solid: true },
-  { id: 'fridge-1', key: 'obj-fridge-a', col: 11, row: 3, w: 1, h: 1, solid: true },
-  { id: 'fridge-2', key: 'obj-fridge-b', col: 12, row: 3, w: 1, h: 1, solid: true },
+  { id: 'shelf-1', key: 'spr-shelf-wall-b', col: 1, row: 3, w: 2, h: 1, solid: true },
+  { id: 'shelf-2', key: 'spr-shelf-wall-b', col: 5, row: 3, w: 2, h: 1, solid: true },
+  { id: 'fridge-1', key: 'spr-fridge-a', col: 9, row: 3, w: 2, h: 1, solid: true },
+  { id: 'fridge-2', key: 'spr-fridge-b', col: 11, row: 3, w: 2, h: 1, solid: true },
   { id: 'bakery', key: 'obj-bakery', col: 13, row: 3, w: 2, h: 1, solid: true },
 
   // Левая сторона: овощи
-  { id: 'veg-1', key: 'obj-produce-a', col: 1, row: 5, w: 2, h: 1, solid: true },
-  { id: 'veg-2', key: 'obj-produce-b', col: 1, row: 7, w: 2, h: 1, solid: true },
-  { id: 'veg-3', key: 'obj-produce-c', col: 1, row: 9, w: 2, h: 1, solid: true },
+  { id: 'veg-1', key: 'spr-produce-stand-a', col: 1, row: 5, w: 2, h: 1, solid: true },
+  { id: 'veg-2', key: 'spr-produce-stand-b', col: 1, row: 7, w: 2, h: 1, solid: true },
+  { id: 'veg-3', key: 'spr-produce-stand-a', col: 1, row: 9, w: 2, h: 1, solid: true },
 
   // Центр: два стеллажа-острова
-  { id: 'island-1', key: 'obj-island-a', col: 5, row: 6, w: 4, h: 1, solid: true },
-  { id: 'island-2', key: 'obj-island-b', col: 5, row: 9, w: 4, h: 1, solid: true },
+  { id: 'island-1', key: 'spr-shelf-island-a', col: 5, row: 6, w: 4, h: 1, solid: true },
+  { id: 'island-2', key: 'spr-shelf-island-a', col: 5, row: 9, w: 4, h: 1, solid: true },
 
   // Правая сторона: бакалея
-  { id: 'goods-1', key: 'obj-goods-a', col: 17, row: 8, w: 2, h: 1, solid: true },
-  { id: 'goods-2', key: 'obj-goods-b', col: 17, row: 10, w: 2, h: 1, solid: true },
+  { id: 'goods-1', key: 'spr-shelf-island-b', col: 17, row: 8, w: 2, h: 1, solid: true },
+  { id: 'goods-2', key: 'spr-shelf-island-b', col: 17, row: 10, w: 2, h: 1, solid: true },
 
   // Прилавок у выхода и вещи на нём (вещи — только картинки, без места на полу)
-  { id: 'counter', key: 'obj-counter', col: 12, row: 11, w: 3, h: 1, solid: true },
-  { id: 'register', key: 'obj-register', col: 13, row: 11, w: 1, h: 1, solid: false, dx: 6, lift: 28, depth: 'counter-top' },
-  { id: 'basket', key: 'obj-basket', col: 12, row: 11, w: 1, h: 1, solid: false, dx: 8, lift: 28, depth: 'counter-top' },
-  { id: 'bag', key: 'obj-bag', col: 14, row: 11, w: 1, h: 1, solid: false, dx: 10, lift: 28, depth: 'counter-top' },
+  { id: 'counter', key: 'spr-counter-a', col: 12, row: 11, w: 3, h: 1, solid: true },
 
   // Склад
-  { id: 'crates-1', key: 'obj-crates-a', col: 16, row: 3, w: 1, h: 1, solid: true },
-  { id: 'crates-2', key: 'obj-crates-b', col: 18, row: 3, w: 1, h: 1, solid: true },
-  { id: 'crates-3', key: 'obj-crates-a', col: 18, row: 4, w: 1, h: 1, solid: true },
+  { id: 'crates-1', key: 'spr-crate-stack-a', col: 16, row: 3, w: 1, h: 1, solid: true },
+  { id: 'crates-2', key: 'spr-box-stack', col: 18, row: 3, w: 1, h: 1, solid: true },
+  { id: 'crates-3', key: 'spr-box-a', col: 18, row: 4, w: 1, h: 1, solid: true },
 
   // Растения и коврик у входа
-  { id: 'plant-1', key: 'obj-plant-a', col: 1, row: 12, w: 1, h: 1, solid: true, dx: 4 },
-  { id: 'plant-2', key: 'obj-plant-b', col: 15, row: 12, w: 1, h: 1, solid: true, dx: 4 },
-  { id: 'doormat', key: 'obj-doormat', col: 9, row: 12, w: 2, h: 1, solid: false, depth: 'floor' },
+  { id: 'plant-1', key: 'spr-plant-a', col: 1, row: 12, w: 1, h: 1, solid: true, dx: 4 },
+  { id: 'plant-2', key: 'spr-plant-b', col: 15, row: 12, w: 1, h: 1, solid: true, dx: 4 },
+  { id: 'doormat', key: 'spr-doormat-welcome', col: 9, row: 12, w: 2, h: 1, solid: false, depth: 'floor' },
 ];
 
 // Настенные украшения (рисуются на стене, не мешают ходить): x/y — левый верх картинки в тайлах
@@ -75,6 +72,10 @@ export const WALL_DECOR = [
   { id: 'window-1', key: 'obj-window', col: 3, row: 0.5 },
   { id: 'window-2', key: 'obj-window', col: 8, row: 0.5 },
   { id: 'board', key: 'obj-board', col: 9.5, row: 0.75, skip: true },
+  { id: 'clock', key: 'spr-wall-clock', col: 7, row: 1.0 },
+  { id: 'pic-1', key: 'spr-wall-pic-a', col: 11.5, row: 1.0 },
+  { id: 'pic-2', key: 'spr-wall-pic-b', col: 14.5, row: 1.0 },
+  { id: 'pic-cat', key: 'spr-wall-pic-c', col: 0.5, row: 1.0, skip: true },
 ];
 
 // ───────────── Зоны действий (E / Space): ноги Рена, числа в тайлах могут быть дробными ─────────────

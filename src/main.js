@@ -3,6 +3,7 @@ import './style.css';
 import { GAME_HEIGHT, GAME_WIDTH } from './config/constants.js';
 import { PAL } from './config/palette.js';
 import BootScene from './scenes/BootScene.js';
+import MenuScene from './scenes/MenuScene.js';
 import ShopScene from './scenes/ShopScene.js';
 import UIScene from './scenes/UIScene.js';
 
@@ -23,7 +24,7 @@ const game = new Phaser.Game({
     default: 'arcade',
     arcade: { gravity: { x: 0, y: 0 }, debug: false },
   },
-  scene: [BootScene, ShopScene, UIScene],
+  scene: [BootScene, MenuScene, ShopScene, UIScene],
 });
 
 // Vite HMR: не плодим дубли игры при сохранении файла
