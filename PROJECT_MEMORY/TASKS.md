@@ -12,7 +12,7 @@ Do one small task at a time, test it, mark complete only when really implemented
 - [x] A1 Grid 32 px, 640x448, map as data (`data/shopMap.js`) + `World` module (needs owner's run of `npm run dev` / `npm run build` to confirm)
 - [x] A2 Interior art at 32 px drawn by code (floor, walls, windows, register by the exit, shelves, fridges, storage room, plants, rug)
 - [x] A3 Colliders and interaction zones generated from the map data; reachability checked by `npm run check:map`
-- [ ] A3b Owner confirms in the real game: Ren size, speed, collisions, E prompts feel right
+- [ ] A3b Owner confirms in the real game: Ren size, speed, collisions, E prompts feel right (game runs and shows the shop, confirmed; feel and `npm run build` still to confirm; check that the HUD clock is not cut off)
 - [ ] A4 Village outside: richer view through windows and the door (road, houses, trees, fences, flowers), a few walking villagers. Not explorable. (Windows already show a small village picture.)
 - [ ] A5 Expandability: map and object lists in data so later rooms and upgrades can be added without rewriting.
 
