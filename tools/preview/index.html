@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Просмотр карты (без Phaser)</title>
+<style>body{margin:0;background:#222}canvas{image-rendering:pixelated;display:block}</style>
+<script type="importmap">{"imports":{"phaser":"./phaser-stub.js"}}</script></head>
+<body><canvas id="c" width="640" height="448"></canvas>
+<script type="module">
+import { createRoomTextures } from '../../src/art/roomArt.js';
+import { GAME_HEIGHT, GAME_WIDTH, OUTLINE_PAD, PLAYER, TEXTURES, TILE } from '../../src/config/constants.js';
+import { OBJECTS, WALL_DECOR, buildColliders, buildInteractions, spawnPoint } from '../../src/data/shopMap.js';
+
+// Мини-«сцена»: хранит созданные картинки так же, как Phaser
+const store = {};
+const fakeScene = { textures: { createCanvas(key, w, h) {
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+  store[key] = canvas;
+  return { getContext: () => canvas.getContext('2d'), refresh() {}, setFilter() {} };
+} } };
+createRoomTextures(fakeScene);
+
+const params = new URLSearchParams(location.search);
+const showColliders = params.has('colliders');
+const showZones = params.has('zones');
+const ctx = document.getElementById('c').getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+const draws = [];
+draws.push({ depth: -100, fn: () => ctx.drawImage(store[TEXTURES.ROOM_BG], 0, 0) });
+for (const d of WALL_DECOR) if (!d.skip) draws.push({ depth: -20, fn: () => ctx.drawImage(store[d.key], d.col * TILE - OUTLINE_PAD, d.row * TILE - OUTLINE_PAD) });
+for (const o of OBJECTS) {
+  const img = store[o.key];
+  const baseY = (o.row + o.h) * TILE - (o.lift ?? 0);
+  let depth = baseY;
+  if (o.depth === 'floor') depth = -50; else if (o.depth === 'counter-top') depth = (o.row + o.h) * TILE + 0.5;
+  draws.push({ depth, fn: () => ctx.drawImage(img, o.col * TILE + (o.dx ?? 0) - OUTLINE_PAD, baseY + OUTLINE_PAD - img.height) });
+}
+
+// Рен (кадр из PNG)
+const sp = spawnPoint();
+const px = Number(params.get('x') ?? sp.x), py = Number(params.get('y') ?? sp.y);
+const dir = params.get('dir') ?? 'up';
+const ren = new Image(); ren.src = '../../src/assets/ren.png';
+await ren.decode();
+const row = ['down', 'left', 'right', 'up'].indexOf(dir);
+const frame = Number(params.get('frame') ?? 0);
+draws.push({ depth: py - 0.5, fn: () => { ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(px, py - 1, 12, 4, 0, 0, 7); ctx.fill(); } });
+draws.push({ depth: py, fn: () => ctx.drawImage(ren, frame * PLAYER.FRAME_W, row * PLAYER.FRAME_H, PLAYER.FRAME_W, PLAYER.FRAME_H, Math.round(px - PLAYER.FRAME_W / 2), Math.round(py - (PLAYER.FRAME_H - 1)), PLAYER.FRAME_W, PLAYER.FRAME_H) });
+
+draws.sort((a, b) => a.depth - b.depth).forEach((d) => d.fn());
+ctx.drawImage(store[TEXTURES.VIGNETTE], 0, 0);
+
+if (showColliders) { ctx.strokeStyle = 'rgba(255,0,0,0.9)'; ctx.fillStyle = 'rgba(255,0,0,0.18)'; for (const c of buildColliders()) { ctx.fillRect(c.x, c.y, c.w, c.h); ctx.strokeRect(c.x + .5, c.y + .5, c.w - 1, c.h - 1); } ctx.strokeStyle = '#0f0'; ctx.strokeRect(px - PLAYER.BODY_W / 2, py - PLAYER.BODY_H, PLAYER.BODY_W, PLAYER.BODY_H); }
+if (showZones) { ctx.strokeStyle = '#4af'; ctx.fillStyle = 'rgba(60,160,255,0.2)'; for (const z of buildInteractions()) { ctx.fillRect(z.x, z.y, z.w, z.h); ctx.strokeRect(z.x + .5, z.y + .5, z.w - 1, z.h - 1); } }
+document.title = 'ready';
+</script></body></html>

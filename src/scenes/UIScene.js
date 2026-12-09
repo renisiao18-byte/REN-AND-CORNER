@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { DEPTH, GAME_WIDTH, PLAYER, TEXTURES, TOAST } from '../config/constants.js';
+import { DEPTH, GAME_HEIGHT, GAME_WIDTH, PLAYER, TEXTURES, TOAST } from '../config/constants.js';
 import { EVENTS } from '../config/events.js';
 import { PAL } from '../config/palette.js';
 
@@ -50,7 +50,7 @@ export default class UIScene extends Phaser.Scene {
 
   buildHearts() {
     for (let i = 0; i < PLAYER.MAX_HEARTS; i++) {
-      this.hearts.push(this.add.image(4 + i * 12, 2, TEXTURES.UI_HEART).setOrigin(0, 0).setDepth(DEPTH.UI));
+      this.hearts.push(this.add.image(8 + i * 12, 6, TEXTURES.UI_HEART).setOrigin(0, 0).setDepth(DEPTH.UI));
     }
   }
 
@@ -59,10 +59,10 @@ export default class UIScene extends Phaser.Scene {
   }
 
   buildMoney() {
-    const x = 366;
-    this.add.image(x, 1, TEXTURES.UI_PANEL_DARK).setOrigin(0, 0).setDepth(DEPTH.UI);
-    this.add.image(x + 5, 4, TEXTURES.UI_COIN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
-    this.moneyText = this.text(x + 19, 5, '', PAL.cream);
+    const x = GAME_WIDTH - 50 - 8 - 56;
+    this.add.image(x, 5, TEXTURES.UI_PANEL_DARK).setOrigin(0, 0).setDepth(DEPTH.UI);
+    this.add.image(x + 5, 8, TEXTURES.UI_COIN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
+    this.moneyText = this.text(x + 19, 9, '', PAL.cream);
   }
 
   setMoney(amount) {
@@ -71,10 +71,10 @@ export default class UIScene extends Phaser.Scene {
 
   buildClock() {
     const x = GAME_WIDTH - 46 - 4;
-    this.add.image(x, 1, TEXTURES.UI_PANEL_CREAM).setOrigin(0, 0).setDepth(DEPTH.UI);
-    this.dayText = this.text(x + 4, 5, '', PAL.text);
-    this.add.image(x + 4, 14, TEXTURES.UI_SUN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
-    this.clockText = this.text(x + 17, 14, '', PAL.text);
+    this.add.image(x, 5, TEXTURES.UI_PANEL_CREAM).setOrigin(0, 0).setDepth(DEPTH.UI);
+    this.dayText = this.text(x + 4, 9, '', PAL.text);
+    this.add.image(x + 4, 18, TEXTURES.UI_SUN).setOrigin(0, 0).setDepth(DEPTH.UI + 1);
+    this.clockText = this.text(x + 17, 18, '', PAL.text);
   }
 
   setTime(t) {
@@ -84,7 +84,7 @@ export default class UIScene extends Phaser.Scene {
 
   buildToast() {
     this.toast = this.add
-      .text(GAME_WIDTH / 2, 262, '', {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT - 10, '', {
         fontFamily: FONT,
         fontSize: '8px',
         fontStyle: 'bold',

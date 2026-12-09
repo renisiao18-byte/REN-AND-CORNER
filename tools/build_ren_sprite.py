@@ -8,8 +8,8 @@ from scipy import ndimage as ndi
 
 SRC = 'art-source/ren_sheet_source.png'
 OUT = 'src/assets/ren.png'
-FW, FH = 24, 36          # ячейка кадра в игре
-TARGET_H = 32            # высота Рена (волосы-подошвы) в кадре; масштаб считается по кадру стойки каждого направления
+FW, FH = 36, 52          # ячейка кадра в игре
+TARGET_H = 48            # высота Рена (волосы-подошвы) в кадре; масштаб считается по кадру стойки каждого направления
 ROWS_Y = [8, 248, 476, 730]          # верх строк в исходнике
 ROW_OF_DIR = {'down': 0, 'right': 1, 'up': 2, 'left': 3}
 OUT_ROWS = ['down', 'left', 'right', 'up']
