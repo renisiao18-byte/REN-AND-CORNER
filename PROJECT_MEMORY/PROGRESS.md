@@ -18,7 +18,8 @@ Playable prototype: shop interior, Ren walking, HUD, time and money. Gameplay lo
 
 ## How this was verified (honest status)
 - Checked: map data (no overlaps, everything reachable, mutation-tested), import/export consistency, JS syntax, and the rendered picture of the shop and Ren via the preview tool (screenshots reviewed).
-- NOT checked: running the real Phaser game and `npm run build` (the session that built this had no package installs). The owner should run `npm install`, `npm run dev`, `npm run build` and report errors.
+- Confirmed by the owner (screenshot, 2026-12-09): the real game starts with `npm run dev`, shows the new shop, Ren, HUD, and Ren walks around. The clock panel at the top right looked cut off in that screenshot (probably the screenshot crop, not confirmed).
+- NOT checked: `npm run build` (the session that built this had no package installs). The owner should run `npm install`, `npm run dev`, `npm run build` and report errors.
 
 ## Conflicts between code and GAME_DESIGN.md
 - Resolved: tile 32 px and 20x14 map. Remaining: village visible outside windows/door is only a small picture inside the windows (A4), no walking villagers; Progression, Shop, Shelves, Products, Customers, SaveSystem, menus, tutorial not implemented.
