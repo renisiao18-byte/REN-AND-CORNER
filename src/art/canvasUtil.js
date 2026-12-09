@@ -82,8 +82,10 @@ export function addOutline(ctx, w, h, color = PAL.outline) {
 /**
  * Создаёт canvas-текстуру. Контент рисуется в координатах (0..cw, 0..ch),
  * вокруг автоматически остаётся поле OUTLINE_PAD под контур.
+ * Если текстура с таким ключом уже есть (загружена из PNG), рисовать не нужно: PNG побеждает код.
  */
 export function createPixelTexture(scene, key, cw, ch, draw, { outline = PAL.outline, pad = OUTLINE_PAD } = {}) {
+  if (scene.textures.exists(key)) return scene.textures.get(key);
   const usePad = outline ? pad : 0;
   const w = cw + usePad * 2;
   const h = ch + usePad * 2;
